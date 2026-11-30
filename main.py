@@ -1,25 +1,33 @@
-import random
+perguntas = [
+    "Capital do Brasil"
+    "Capital do Argentina"
+    "Capital do Japao"
+    "Capital do França"
+    "Capital do Alemanha"
+]
 
-senha = random.randint(1, 20)
-tentativas = 0
+respostas = ["Brasilia", "Buenos aires", "Toquio", "Paris", "Berlin"]
 
-print("Pensei num numero de 1 a 20, Tente adivinhar!")
+acertos = 0
 
-while True:
-    palpite = int(input("\nSeu palpite: "))
-    tentativas += 1
+print("=== QUIZ DE CAPITAIS ===")
 
-    if palpite == senha:
-        print(f"Acertou em {tentativas} tentativas!")
-        break
-    elif palpite < senha:
-        print("Muito baixo Tente um numero maior!")
+for i in range(len(perguntas)):
+    respostas = input(f"{i + 1}. {perguntas[i]}?")
+
+    if respostas.lower().strip() == respostas[i]:
+        print("Correto")
+        acertos += 1
     else:
-        print("Muito alto! Tenta um numero menor!")
+        print(F"Errado! Era {respostas[i].title()}")
 
-if tentativas <= 3:
-    print("Execelente, você é muito bom")
-elif tentativas <= 6:
-    print("Nada mal!")
+print(f"\nVocê acertou {acertos} de {len(perguntas)}")
+nota = acertos / len(perguntas) * 10
+print(f"Nota: {nota:.1f}")
+
+if nota >= 7:
+    print("Aprovado")
+elif nota >= 5:
+    print("Recuperação")
 else:
-    print("Foi dificil hein!")
+    print("Reprovado")
