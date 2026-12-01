@@ -1,19 +1,28 @@
-alunos = {}
-def cadastrar(nome, nota):
-    alunos[nome] = nota
+def adicionar_produtos(estoque, nome, preco, quantidade):
+    estoque[nome] = {"preco": preco, "quantidade": quantidade}
 
-def buscar(nome):
-    return alunos.get(nome)
+def vender(estoque, nome,  qtd):
+    if nome not in estoque:
+        print(f"{nome} Não esxite no estoque!")
+        return False
+    if estoque[nome]["quantidade"] < qtd:
+        print(f"Estoque insulficiente de {nome}!")
+        return False
+    estoque[nome]["quantidade"]-= qtd
+    return True
 
-def media_geral():
-    if len(alunos) == 0:
-        return None
-    return sum(alunos.values{}) / len(alunos)
+def listar(estoque):
+    for nome, dados in estoque.items():
+        print(f"{nome}: R$ {dados['preco']:.2f} | qtd {dados['quantidade']}")
+    
+loja = {}
 
-cadastrar("Ana", 8,5)
-cadastrar("Bruno", 6.0)
-cadastrar("Carla", 9.2)
+adicionar_produtos(loja, "Mouse", 50.0, 4)
+adicionar_produtos(loja, "Teclado", 150.0, 3)
 
-print(f"Nota da Ana: {buscar('Ana')}")
-print(f"Nota de Diego: {buscar('Diego')}")
-print(f"Media geral: {media_geral():.2f}")
+vender(loja, "mouse", 4)
+vender(loja, "Teclado", 5)
+vender(loja, "Monitor", 1)
+
+listar(loja)
+
