@@ -1,10 +1,13 @@
-notas = [
-    "Ana": 8.5
-    "Bruno": 6.0
-    "Carla": 9.2
-]
+frase = input("Digite uma frase: ")
 
-print(f"Nota da Ana: {notas['ana']}")
+palavras = frase.lower().split()
+contagem = {}
 
-for nome, nota in notas.items():
-    print(f"{nome} tirou {nota}")
+for palavra in palavras:
+    if palavra in contagem:
+        contagem[palavras] += 1
+    else:
+        contagem[palavra] = 1
+
+for palavra, quantidade in contagem.items():
+    print(f"{palavra}: {quantidade}")
