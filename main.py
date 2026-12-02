@@ -1,17 +1,14 @@
-num1 = float(input("Digite um valor: "))
-num2 = float(input("Digite um segundo valor: "))
+def dobro(num1):
+    return num1 * 2
 
-soma = num1 + num2
-subt = num1 - num2
-mult = num1 * num2
-div = num1 / num2
+def triplo(num1):
+    return num1 * 3
 
-print(f"\nO resultado da soma e {soma}")
-print(f"\nO resultado da subtração e {subt}")
-print(f"\nO resultado da multiplicação e {mult}")
+def metade(num1):
+    return num1 / 2
 
-if num2 != 0:
-    div = num1 / num2
-    print(f"O resultado da divsao e: {div} ")
-else:
-    print("Divisao: Nao e possivel com zero")
+num1 =  float(input("Digite o num1: "))
+
+print(f"O dobro do numero e {dobro(num1)}:")
+print(f"O triplo do numero e {triplo(num1)}:")
+print(f"A metade do numero e {metade(num1)}:")
